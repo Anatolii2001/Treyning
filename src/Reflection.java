@@ -22,9 +22,9 @@ public class Reflection {
 
     private static List<Class<?>> getAllInterfaces(Class<?> cls) {
         List<Class<?>> interfaces = new ArrayList<>();
-        // Collect interfaces from the class itself
+        // Коллекция интерфейсов из самого класса
         addInterfaces(cls, interfaces);
-        // Collect interfaces from superclasses
+        // Коллекция интерфейсов из суперкласса
         while (cls != Object.class) {
             assert cls != null;
             cls = cls.getSuperclass();
@@ -36,12 +36,12 @@ public class Reflection {
     }
 
     private static void addInterfaces(Class<?> cls, List<Class<?>> interfaces) {
-        // Add interfaces of the current class
+        // Добавление интерфейса текущего класса
         Class<?>[] currentInterfaces = cls.getInterfaces();
         for (Class<?> iface : currentInterfaces) {
             if (!interfaces.contains(iface)) {
                 interfaces.add(iface);
-                // Recursively add interfaces from this interface
+                // Рекурсивное добавление интерфейса из этого интерфейса
                 addInterfaces(iface, interfaces);
             }
         }
