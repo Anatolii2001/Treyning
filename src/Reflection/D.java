@@ -1,4 +1,4 @@
 package Reflection;
 
-public class D {
+public class D extends C implements B {
 }

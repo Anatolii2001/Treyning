@@ -1,4 +1,4 @@
 package Reflection;
 
-public class C {
+public class C implements A {
 }

@@ -1,4 +1,4 @@
 package Reflection;
 
-public interface A {
+public interface A extends U {
 }
